@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0f">
+  <title>CineBook — Movie Tickets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css?v=20261230f">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <button class="brand" data-view="movies" aria-label="CineBook home">
+      <span class="brand-mark">C</span>
+      <span>CineBook</span>
+    </button>
+    <nav class="nav-links" aria-label="Main navigation">
+      <button class="nav-link active" data-view="movies">Movies</button>
+      <button class="nav-link" data-view="shows">Shows</button>
+      <button class="nav-link" data-view="bookings">My Bookings</button>
+      <button class="nav-link" data-view="manage">Manage</button>
+    </nav>
+    <div id="account-menu" class="account-menu hidden">
+      <span id="account-name"></span>
+      <button id="logout-button" class="logout-button">Log out</button>
+    </div>
+  </header>
+
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark">C</span>
+        <div>
+          <strong>CineBook</strong>
+          <span>Movie ticket booking</span>
+        </div>
+      </div>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login">Log in</button>
+        <button class="auth-tab" data-auth-tab="register">Create account</button>
+      </div>
+
+      <form id="login-form" class="auth-form active">
+        <h1>Welcome back</h1>
+        <p>Log in to browse shows and book tickets.</p>
+        <div class="credential-hint">
+          <strong>Admin login</strong>
+          <span>admin@cinebook.com</span>
+          <span>Password: admin123</span>
+        </div>
+        <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="primary-button full-button" type="submit">Log in</button>
+      </form>
+
+      <form id="register-form" class="auth-form">
+        <h1>Create an account</h1>
+        <p>Join CineBook and reserve your seats.</p>
+        <label>Full name<input name="name" autocomplete="name" required maxlength="100"></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" required></label>
+        <label>Password<input name="password" type="password" autocomplete="new-password" minlength="6" maxlength="128" required></label>
+        <button class="primary-button full-button" type="submit">Create account</button>
+      </form>
+    </div>
+  </div>
+
+  <main>
+    <section id="movies-view" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">Now showing</span>
+          <h1>Find your next<br><span>cinematic moment.</span></h1>
+          <p>Browse movies, choose a showtime and reserve the perfect seats.</p>
+          <button class="primary-button" id="explore-shows">Explore shows <span>→</span></button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="poster poster-back"></div>
+          <div class="poster poster-main">
+            <div class="poster-glow"></div>
+            <div class="poster-copy">
+              <span>FEATURED</span>
+              <strong id="featured-title">Now Showing</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Discover</span>
+          <h2>Movies in cinemas</h2>
+        </div>
+        <div class="search-wrap">
+          <span>⌕</span>
+          <input id="movie-search" type="search" placeholder="Search movies">
+        </div>
+      </div>
+      <div id="movie-grid" class="movie-grid"></div>
+    </section>
+
+    <section id="shows-view" class="view">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">Book tickets</span>
+          <h1>Choose a show</h1>
+        </div>
+      </div>
+      <div class="filter-bar">
+        <label>Movie
+          <select id="show-movie-filter"><option value="">All movies</option></select>
+        </label>
+        <label>Theater
+          <select id="show-theater-filter"><option value="">All theaters</option></select>
+        </label>
+      </div>
+      <div id="shows-grid" class="shows-grid"></div>
+    </section>
+
+    <section id="bookings-view" class="view">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">Your tickets</span>
+          <h1>My bookings</h1>
+        </div>
+      </div>
+      <div id="bookings-list" class="bookings-list"></div>
+    </section>
+
+    <section id="manage-view" class="view">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow">Back office</span>
+          <h1>Manage cinema</h1>
+        </div>
+      </div>
+      <div class="manage-layout">
+        <aside class="manage-tabs">
+          <button class="manage-tab active" data-manage="movie">Add movie</button>
+          <button class="manage-tab" data-manage="theater">Add theater</button>
+          <button class="manage-tab" data-manage="show">Create show</button>
+          <button class="manage-tab" data-manage="seat">Add seats</button>
+        </aside>
+        <div class="manage-panel">
+          <form id="movie-form" class="manage-form active">
+            <h2>Add a movie</h2>
+            <div class="form-grid">
+              <label>Title<input name="title" required maxlength="100"></label>
+              <label>Language<input name="language" required maxlength="50"></label>
+              <label>Duration (minutes)<input name="duration" type="number" min="1" required></label>
+              <label>Release date<input name="release_date" type="date" required></label>
+              <label class="full">Description<textarea name="description" rows="3"></textarea></label>
+            </div>
+            <button class="primary-button" type="submit">Add movie</button>
+          </form>
+
+          <form id="theater-form" class="manage-form">
+            <h2>Add a theater</h2>
+            <div class="form-grid">
+              <label>Name<input name="name" required maxlength="100"></label>
+              <label>Location<input name="location" required maxlength="100"></label>
+              <label class="full">Address<input name="address" required maxlength="250"></label>
+              <label>Phone<input name="phone" required minlength="5" maxlength="15"></label>
+            </div>
+            <button class="primary-button" type="submit">Add theater</button>
+          </form>
+
+          <form id="show-form" class="manage-form">
+            <h2>Create a show</h2>
+            <div class="form-grid">
+              <label>Movie<select name="movie_id" required></select></label>
+              <label>Theater<select name="theater_id" required></select></label>
+              <label>Show date<input name="show_date" type="date" required></label>
+              <label>Show time<input name="show_time" type="time" required></label>
+              <label>Ticket price<input name="ticket_price" type="number" min="1" step="0.01" required></label>
+            </div>
+            <button class="primary-button" type="submit">Create show</button>
+          </form>
+
+          <form id="seat-form" class="manage-form">
+            <h2>Add seats</h2>
+            <div class="form-grid">
+              <label>Show<select name="show_id" required></select></label>
+              <label>Seat numbers<input name="seat_numbers" placeholder="A1, A2, A3" required></label>
+            </div>
+            <button class="primary-button" type="submit">Add seats</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="booking-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+      <button class="modal-close" aria-label="Close">×</button>
+      <div id="booking-step-select">
+        <div class="modal-heading">
+          <div>
+            <span class="eyebrow">Seat selection</span>
+            <h2 id="modal-show-title">Select seats</h2>
+          </div>
+          <div id="modal-show-meta" class="modal-meta"></div>
+        </div>
+        <div class="screen"></div>
+        <p class="screen-label">SCREEN</p>
+        <div id="seat-map" class="seat-map"></div>
+        <div class="seat-legend">
+          <span><i class="seat available"></i> Available</span>
+          <span><i class="seat selected"></i> Selected</span>
+          <span><i class="seat booked"></i> Booked</span>
+        </div>
+        <div class="booking-summary">
+          <div><span>Selected</span><strong id="selected-count">0 seats</strong></div>
+          <div><span>Total</span><strong id="selected-total">₹0</strong></div>
+          <button id="continue-booking" class="primary-button" disabled>Continue</button>
+        </div>
+      </div>
+
+      <div id="booking-step-details" class="hidden">
+        <span class="eyebrow">Checkout</span>
+        <h2>Booking details</h2>
+        <form id="booking-form">
+          <div class="form-grid">
+            <label>Full name<input name="customer_name" required maxlength="100"></label>
+            <label>Email address<input name="email" type="email" required></label>
+          </div>
+          <div class="checkout-total">
+            <span>Amount to pay</span>
+            <strong id="checkout-total">₹0</strong>
+          </div>
+          <button class="primary-button full-button" type="submit">Reserve &amp; pay</button>
+        </form>
+      </div>
+
+      <div id="booking-step-success" class="success-state hidden">
+        <div class="success-icon">✓</div>
+        <span class="eyebrow">Payment confirmed</span>
+        <h2>Your tickets are ready</h2>
+        <p id="success-message"></p>
+        <button class="primary-button full-button" id="view-booking">View my bookings</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="success-modal" class="success-modal" aria-hidden="true">
+    <div class="success-modal-backdrop"></div>
+    <div class="success-modal-card" role="dialog" aria-modal="true" aria-labelledby="success-modal-title">
+      <div class="success-modal-icon">✓</div>
+      <span class="eyebrow">Success</span>
+      <h2 id="success-modal-title">Movie added successfully</h2>
+      <p id="success-modal-message"></p>
+      <button id="success-modal-close" class="primary-button full-button">Continue</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script src="/static/app.js?v=20261230f"></script>
+</body>
+</html>
